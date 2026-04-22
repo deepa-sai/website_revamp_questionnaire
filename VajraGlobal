@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Questionnaire — Vajra Global</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --deep: #0a0a12;
+    --card: #13131f;
+    --border: #232338;
+    --accent: #c8a96e;
+    --accent-soft: rgba(200,169,110,0.09);
+    --accent-mid: rgba(200,169,110,0.28);
+    --text: #e4e2f0;
+    --muted: #7a788e;
+    --tag: #a78bfa;
+    --tag-bg: rgba(167,139,250,0.09);
+    --tag-border: rgba(167,139,250,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    padding: 52px 48px 44px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(160deg, #0c0c1a 0%, #110e2e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -60px;
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(200,169,110,0.13) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.8vw, 42px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 560px;
+    margin-bottom: 14px;
+  }
+  header h1 em { color: var(--accent); font-style: normal; }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-field { display: flex; flex-direction: column; gap: 5px; }
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta-field input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    padding: 3px 2px;
+    min-width: 150px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .meta-field input:focus { border-color: var(--accent); }
+  .meta-field input::placeholder { color: #3a3a52; font-style: italic; }
+
+  /* LAYOUT */
+  main { max-width: 820px; margin: 0 auto; padding: 44px 28px 72px; }
+
+  /* INTRO NOTE */
+  .intro-note {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 44px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .intro-note strong { color: var(--accent); font-weight: 500; }
+
+  /* SECTION */
+  .section { margin-bottom: 48px; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .section-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-mid);
+    border-radius: 20px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* QUESTION */
+  .q {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .q:focus-within { border-color: rgba(200,169,110,0.45); }
+
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .q-index {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    padding: 3px 7px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .req { color: var(--accent); }
+
+  .q-nudge {
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--muted);
+    margin: 5px 0 10px 34px;
+    line-height: 1.6;
+  }
+
+  .q-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    color: var(--tag);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin: 0 0 10px 34px;
+    letter-spacing: 0.3px;
+  }
+
+  textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 300;
+    padding: 11px 13px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.65;
+    min-height: 80px;
+  }
+  textarea.sm { min-height: 58px; }
+  textarea.lg { min-height: 118px; }
+  textarea:focus {
+    border-color: var(--accent);
+    background: rgba(200,169,110,0.03);
+  }
+  textarea::placeholder { color: #3c3c5a; font-style: italic; }
+
+  /* Choices */
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 10px 34px;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .choice:hover { border-color: var(--accent-mid); color: var(--text); }
+  .choice input { accent-color: var(--accent); }
+
+  /* Divider */
+  hr.div {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0 0;
+  }
+
+  /* Footer */
+  .foot {
+    margin-top: 52px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 28px;
+    text-align: center;
+  }
+  .foot h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .foot p { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 24px;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+  }
+  .btn-gold { background: var(--accent); color: #0a0a12; }
+  .btn-gold:hover { background: #d9bb7e; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent-mid); }
+  .btn-ghost:hover { background: var(--accent-soft); }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    header { background: #f4f4f4; }
+    .q { break-inside: avoid; }
+  }
+  @media (max-width: 560px) {
+    header { padding: 32px 18px 28px; }
+    main { padding: 28px 14px 56px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Vajra Global · Brand Strategy</p>
+  <h1>Website Content<br><em>Questionnaire</em></h1>
+  <p class="header-sub">25 focused questions. Approx. 25–30 minutes. Your answers directly shape the copy, structure, and strategy of your website pages.</p>
+  <div class="meta-strip">
+    <div class="meta-field"><span class="meta-label">Name</span><input type="text" placeholder="Full name"></div>
+    <div class="meta-field"><span class="meta-label">Business Unit</span><input type="text" placeholder="e.g. Digital Marketing"></div>
+    <div class="meta-field"><span class="meta-label">Role</span><input type="text" placeholder="e.g. VP – Growth"></div>
+    <div class="meta-field"><span class="meta-label">Date</span><input type="text" placeholder="DD / MM / YYYY"></div>
+  </div>
+</header>
+
+<main>
+
+  <div class="intro-note">
+    <span>💡</span>
+    <span><strong>One rule:</strong> Specificity over polish. Real numbers, real client language, and real examples are worth ten times more than a well-worded generality. Write how you speak in a client pitch.</span>
+  </div>
+
+
+  <!-- ══ SECTION 1 ══ -->
+  <div class="section">
+    <div class="section-label">
+      <span class="section-pill">01</span>
+      <span class="section-title">Your Offering & Who It's For</span>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">1.1</span><span class="q-text">In 2–3 sentences, how do you describe your business unit to a prospect who's never heard of Vajra Global? <span class="req">*</span></span></div>
+      <p class="q-nudge">Write it as you'd say it in the first 60 seconds of a discovery call — not a corporate definition, a clear value statement.</p>
+      <textarea class="lg" placeholder="e.g. 'We help Series B SaaS companies build a predictable demand engine — combining intent data, ABM, and content strategy so marketing can prove its pipeline contribution to the board.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">1.2</span><span class="q-text">What are your 3–4 core services right now — and flag anything that's changed in the last year. <span class="req">*</span></span></div>
+      <p class="q-nudge">Include new additions, retirements, or things that got rebundled. This cleans up outdated pages.</p>
+      <textarea class="lg" placeholder="Service 1: [Name] — [what it does, for whom]&#10;Service 2:&#10;Service 3:&#10;&#10;Recently retired/changed:"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">1.3</span><span class="q-text">Describe your ideal client in exact terms — industry, company size, geography, and the job title of the person who actually signs the contract. <span class="req">*</span></span></div>
+      <p class="q-nudge">Also note what that person cares about most professionally — their internal pressures, not just their job title.</p>
+      <textarea placeholder="e.g. 'Series B–D B2B SaaS, $10M–$60M ARR, US and UK. Signed by the CMO or VP Marketing. They're under pressure to prove pipeline ROI to a skeptical CFO and board.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">1.4</span><span class="q-text">What would disqualify a prospect — making them a bad fit even if they're eager to work with you?</span></div>
+      <p class="q-nudge">This helps us pre-qualify the right visitors on the website and saves everyone's time.</p>
+      <textarea class="sm" placeholder="e.g. 'Budget under ₹5L/month. Wanting execution only with no strategic input. No internal alignment on business goals.'"></textarea>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ══ SECTION 2 ══ -->
+  <div class="section" style="margin-top:36px;">
+    <div class="section-label">
+      <span class="section-pill">02</span>
+      <span class="section-title">Differentiation & Positioning</span>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">2.1</span><span class="q-text">What is the single most compelling reason a client should choose you over any competitor? <span class="req">*</span></span></div>
+      <p class="q-nudge">Be ruthlessly honest. If the real answer is "our people," describe exactly what about them.</p>
+      <textarea class="lg" placeholder="e.g. 'We embed a senior strategist into the client's team for the first 90 days — not a junior account manager. Most agencies hand over to execution the moment the contract is signed.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">2.2</span><span class="q-text">What do clients say about you — unprompted — after 3–6 months of working together?</span></div>
+      <p class="q-nudge">Verbatim quotes or paraphrases from real feedback are gold. This becomes testimonial and proof-point copy.</p>
+      <textarea placeholder="e.g. 'They often say: "You're the first agency that actually told us what was broken instead of just doing what we asked." And: "Our internal team got smarter because of how you work with us."'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">2.3</span><span class="q-text">What does the market commonly get wrong about the problem your unit solves — and what's the truth?</span></div>
+      <span class="q-tag">Thought Leadership · Objection Handling</span>
+      <textarea placeholder="e.g. 'Everyone thinks they have a lead generation problem. Usually they have a qualification and conversion problem. We fix the system, not just the top of funnel.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">2.4</span><span class="q-text">Name 1–2 competitors you often come up against. Why do clients sometimes choose them — and why do they ultimately choose you?</span></div>
+      <textarea placeholder="Competitor 1: [Name]&#10;Why clients choose them: &#10;Why they choose us instead: &#10;&#10;Competitor 2:"></textarea>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ══ SECTION 3 ══ -->
+  <div class="section" style="margin-top:36px;">
+    <div class="section-label">
+      <span class="section-pill">03</span>
+      <span class="section-title">Results & Proof</span>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">3.1</span><span class="q-text">Give us 2–3 of your sharpest client results from the last 18 months — with real numbers. <span class="req">*</span></span></div>
+      <p class="q-nudge">Anonymise if needed (e.g. "A fintech company in the UK"). Challenge → What we did → Outcome → Timeframe.</p>
+      <textarea style="min-height:140px;" placeholder="Result 1:&#10;  Client: &#10;  Challenge: &#10;  What we did: &#10;  Outcome (with numbers): &#10;  Timeframe: &#10;&#10;Result 2:&#10;Result 3:"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">3.2</span><span class="q-text">What does success look like for a typical client at 90 days, 6 months, and 12 months in?</span></div>
+      <p class="q-nudge">A clear milestone arc builds trust on service pages and sets expectations for prospects.</p>
+      <textarea placeholder="90 days: &#10;6 months: &#10;12 months:"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">3.3</span><span class="q-text">Which clients, awards, certifications, or media mentions can we feature publicly?</span></div>
+      <span class="q-tag">Social Proof · Brand Credibility</span>
+      <textarea class="sm" placeholder="e.g. 'Google Premier Partner. Featured in Inc. India. Client logos: [list]. Video testimonials: [names/companies].'"></textarea>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ══ SECTION 4 ══ -->
+  <div class="section" style="margin-top:36px;">
+    <div class="section-label">
+      <span class="section-pill">04</span>
+      <span class="section-title">How You Work</span>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">4.1</span><span class="q-text">Describe your delivery model — how engagements are structured, who the client works with, and what the first 30 days look like. <span class="req">*</span></span></div>
+      <p class="q-nudge">Process transparency is one of the biggest trust-builders on a website. Be specific about steps, team structure, and deliverables.</p>
+      <textarea class="lg" placeholder="e.g. 'Every client gets a dedicated pod: one strategist, one delivery lead. Week 1 = discovery workshop + audit. Week 2 = strategy brief alignment. Weeks 3–4 = build sprint. Ongoing: weekly 45-min syncs, monthly exec review, live Looker dashboard.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">4.2</span><span class="q-text">What's genuinely changed about how your team delivers work in the last year? (AI tools, new frameworks, faster timelines, new team structures, etc.)</span></div>
+      <span class="q-tag">Innovation Narrative · New Ways of Working</span>
+      <textarea placeholder="e.g. 'We've integrated AI into our content workflow — turnaround dropped from 5 days to 48 hours. We also run async sprint reviews so clients get faster feedback loops without more meetings.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">4.3</span><span class="q-text">Do you have any proprietary frameworks, methodologies, or named processes your team has developed?</span></div>
+      <p class="q-nudge">Even informal ones — named frameworks are powerful differentiators and become anchor content on service pages.</p>
+      <textarea class="sm" placeholder="e.g. 'Our "Demand Triangle" framework — aligns content, paid, and sales enablement around one ICP. No one else structures it this way.'"></textarea>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ══ SECTION 5 ══ -->
+  <div class="section" style="margin-top:36px;">
+    <div class="section-label">
+      <span class="section-pill">05</span>
+      <span class="section-title">Buyers, Pain Points & Content</span>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">5.1</span><span class="q-text">What are the top 3 pain points that drive someone to reach out to you — in the exact words clients use, not industry jargon? <span class="req">*</span></span></div>
+      <textarea placeholder="1. 'We're generating leads but none of them are converting to revenue.'&#10;2. 'We've tried three agencies and nothing sticks.'&#10;3."></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">5.2</span><span class="q-text">What typically just happened to a company right before they contacted you — the trigger event?</span></div>
+      <p class="q-nudge">E.g. missed targets, leadership change, new funding, product launch failure, competitor moved ahead.</p>
+      <textarea class="sm" placeholder="e.g. 'Most commonly: missed two revenue quarters in a row, or a new CMO came in and wants to reset everything. Sometimes: just closed a Series B and need to scale fast.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">5.3</span><span class="q-text">What is the one question every prospect asks you in a first conversation — that you could answer brilliantly?</span></div>
+      <span class="q-tag">Lead Magnet Seed · Thought Leadership</span>
+      <p class="q-nudge">This is usually the foundation of your highest-performing content asset or lead magnet.</p>
+      <textarea class="sm" placeholder="e.g. 'How do we know if our problem is demand generation, or conversion and sales alignment?'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">5.4</span><span class="q-text">What content, tool, or resource would a qualified prospect find genuinely valuable enough to share their email for?</span></div>
+      <div class="choices" style="margin-bottom: 10px;">
+        <label class="choice"><input type="checkbox"><span>Diagnostic / audit</span></label>
+        <label class="choice"><input type="checkbox"><span>Benchmark report</span></label>
+        <label class="choice"><input type="checkbox"><span>Strategy playbook</span></label>
+        <label class="choice"><input type="checkbox"><span>ROI calculator</span></label>
+        <label class="choice"><input type="checkbox"><span>Webinar / workshop</span></label>
+        <label class="choice"><input type="checkbox"><span>Template / toolkit</span></label>
+        <label class="choice"><input type="checkbox"><span>Research / whitepaper</span></label>
+      </div>
+      <textarea class="sm" placeholder="What specifically? e.g. 'A "B2B Demand Generation Benchmark" using data from our 150+ campaigns — no one else has published this for the Indian SaaS market.'"></textarea>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ══ SECTION 6 ══ -->
+  <div class="section" style="margin-top:36px;">
+    <div class="section-label">
+      <span class="section-pill">06</span>
+      <span class="section-title">Website Priorities & Voice</span>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">6.1</span><span class="q-text">Which existing pages most urgently need to be refreshed — and what's specifically wrong with them? <span class="req">*</span></span></div>
+      <textarea placeholder="Page: [name or URL]  /  What's wrong: &#10;Page:  /  What's wrong:&#10;Page:  /  What's wrong:"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">6.2</span><span class="q-text">Are there new pages that need to be built from scratch?</span></div>
+      <textarea class="sm" placeholder="e.g. 'A dedicated page for our new AI for Marketing offering. A vertical-specific landing page for healthcare clients. A team page for our practice.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">6.3</span><span class="q-text">What's the single most important action you want a visitor to take when they land on your pages?</span></div>
+      <div class="choices" style="margin-bottom: 10px;">
+        <label class="choice"><input type="radio" name="cta"><span>Book a discovery call</span></label>
+        <label class="choice"><input type="radio" name="cta"><span>Download a lead magnet</span></label>
+        <label class="choice"><input type="radio" name="cta"><span>Request a proposal / audit</span></label>
+        <label class="choice"><input type="radio" name="cta"><span>Watch a demo</span></label>
+        <label class="choice"><input type="radio" name="cta"><span>Contact the team</span></label>
+      </div>
+      <textarea class="sm" placeholder="Any nuance? e.g. 'We prefer a soft CTA first (free audit offer), then a hard CTA (book a call) — not straight to sales.'"></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">6.4</span><span class="q-text">If a prospect read your new page and called you, what would you want them to say? What feeling should the page leave them with?</span></div>
+      <p class="q-nudge">e.g. "This is exactly the problem we have" / "These people clearly understand our world" / "We need to talk to them today."</p>
+      <textarea class="sm" placeholder="Describe the ideal reaction — both emotional and rational."></textarea>
+    </div>
+
+    <div class="q">
+      <div class="q-head"><span class="q-index">6.5</span><span class="q-text">Is there anything important — a nuance, a strategic ambition, a concern about the current site, or an idea you've been sitting on — that this questionnaire hasn't surfaced?</span></div>
+      <textarea placeholder="Open space — anything that helps us build the best possible page(s) for your unit."></textarea>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <h3>That's it — thank you.</h3>
+    <p>The branding team will review your responses within 3 business days and may follow up with a short call before moving into content development.</p>
+    <div class="btns">
+      <button class="btn btn-gold" onclick="window.print()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Save as PDF
+      </button>
+      <button class="btn btn-ghost" onclick="copyAll()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy All Answers
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function copyAll() {
+  let out = "VAJRA GLOBAL — WEBSITE CONTENT QUESTIONNAIRE\n" + "─".repeat(50) + "\n\n";
+  document.querySelectorAll('.meta-field input').forEach(i => {
+    if (i.value) out += i.previousElementSibling.textContent + ": " + i.value + "\n";
+  });
+  out += "\n";
+  document.querySelectorAll('.q').forEach(card => {
+    const label = card.querySelector('.q-text');
+    const ta = card.querySelector('textarea');
+    const checks = [...card.querySelectorAll('input[type=checkbox]:checked, input[type=radio]:checked')];
+    if (!label) return;
+    out += label.innerText.replace('*','').trim() + "\n";
+    if (checks.length) checks.forEach(c => { out += "✓ " + c.nextElementSibling.innerText + "\n"; });
+    if (ta && ta.value) out += ta.value + "\n";
+    out += "\n";
+  });
+  navigator.clipboard.writeText(out).then(() => {
+    const b = event.target.closest('.btn');
+    const orig = b.innerHTML;
+    b.innerHTML = '✓ Copied!';
+    setTimeout(() => b.innerHTML = orig, 2200);
+  });
+}
+</script>
+</body>
+</html>
